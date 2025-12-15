@@ -1,0 +1,474 @@
+/* --- 1. CONFIGURAÇÕES GLOBAIS E VARIÁVEIS --- */
+:root {
+    --cor-primaria: #102e5b; /* Azul Escuro (Rodapé, Fonte, Títulos) */
+    --cor-secundaria: #007bff; /* Azul Claro/Brilhante (Botões, Destaque) */
+    --cor-fundo-claro: #f0f8ff; /* Azul muito claro/quase branco (Seção de produtos) */
+    --cor-texto-claro: #ffffff;
+    --cor-texto-escuro: #333333;
+    /* Layout */
+    --max-largura: 1200px;
+}
+
+* {
+    /* Reset padrão */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    line-height: 1.6;
+    color: var(--cor-texto-escuro);
+}
+
+h1, h2, h3 {
+    color: var(--cor-primaria);
+    font-weight: 700;
+}
+
+.a {
+    text-decoration: none;
+    color: inherit;
+}
+.container {
+   max-width: var(--max-largura);
+    margin: 0 auto;
+    padding: 0 20px;                  
+}
+
+.logo img
+{
+    width: 70px;
+    height: auto;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* --- 2. CABEÇALHO (HEADER) E NAVEGAÇÃO --- */
+.header {
+    background-color: var(--cor-texto-claro);
+    padding: 15px 0;
+    position: sticky; /* Menu fixo no topo */
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: #666; /* Cor dos links mais suave */
+    padding: 5px 0;
+    position: relative;
+}
+
+.nav-links a:hover, .nav-links .active a {
+    color: var(--cor-primaria);
+}
+
+/* Efeito de linha azul no hover/ativo */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    transition: width 0.3s ease;
+}
+.nav-links a:hover::after, .nav-links .active a::after {
+    width: 100%;
+}
+
+/* --- 3. SEÇÃO PRINCIPAL (HERO) --- */
+.hero {
+    /* Simulação da imagem de fundo complexa com o splash da garrafa */
+    background: linear-gradient(rgba(0, 30, 80, 0.6), rgba(0, 30, 80, 0.6)), 
+                url('ipuábanner.png') no-repeat center center;
+    background-size: cover;
+    color: var(--cor-texto-claro);
+    padding: 150px 0 100px;
+    text-align: left;
+    position: relative;
+    /* Ajuste para acomodar a garrafa no centro (se for uma imagem separada no HTML) */
+}
+
+.hero-content {
+    max-width: 650px;
+    
+}
+
+.hero h1 {
+    font-size: 3em;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--cor-texto-claro);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.hero button {
+    background-color: transparent;
+    color: var(--cor-texto-claro);
+    border: 2px solid var(--cor-texto-claro);
+}
+
+.hero button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- 4. SEÇÃO PRODUTOS --- */
+.products {
+    background-color: var(--cor-fundo-claro);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 2.2em;
+    color: var(--cor-primaria);
+    margin-bottom: 50px;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.product-card {
+    background-color: var(--cor-texto-claro);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    max-width: 80%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+.product-card p {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 25px;
+    min-height: 40px; /* Ajuda a manter a altura consistente */
+}
+
+.product-card button {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+}
+
+.product-card button:hover {
+    background-color: #0056b3;
+}
+
+/* --- 5. SEÇÃO PATROCÍNIOS --- */
+.sponsorship-section {
+    padding: 80px 0;
+    text-align: center;
+    background-color: var(--cor-texto-claro); /* Fundo branco/claro */
+}
+
+.sponsorship-section h2 {
+    font-size: 2.2em;
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+}
+
+.sponsorship-description {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    font-size: 1.1em;
+    color: #666;
+}
+
+.sponsorship-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.sponsorship-card {
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+.sponsorship-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sponsorship-card img {
+    width: 100%;
+    max-height:180px; /* Limita a altura das imagens das equipes */
+    object-fit: contain;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.sponsorship-card h3 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.sponsorship-link {
+    display: inline-block;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+    padding: 8px 15px;
+    border-radius: 4px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.sponsorship-link:hover {
+    background-color: #0056b3;
+}
+
+/* Estilos para o Banner de Divulgação */
+.sponsorship-banner {
+    background: linear-gradient(135deg, var(--cor-primaria), #1c4581);
+    color: var(--cor-texto-claro);
+    padding: 40px;
+    border-radius: 10px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.banner-content h3 {
+    color: var(--cor-texto-claro);
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.banner-content p {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+}
+
+.banner-cta {
+    display: inline-block;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.banner-cta:hover {
+    background-color: #0056b3;
+}
+
+/* --- 6. SEÇÃO NOSSA FONTE --- */
+.source-section {
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto-claro);
+    padding: 100px 0;
+}
+
+.source-content {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.source-info {
+    flex: 1;
+}
+
+.source-info h2 {
+    font-size: 2.5em;
+    font-weight: 900;
+    margin-bottom: 15px;
+    color: var(--cor-texto-claro); /* Título na cor branca */
+}
+
+.source-info p {
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.source-info button {
+    background-color: transparent;
+    color: var(--cor-texto-claro);
+    border: 2px solid var(--cor-texto-claro);
+}
+.source-info button:hover {
+    background-color: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
+}
+
+.source-image {
+    flex: 1;
+    text-align: right;
+}
+
+.source-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    /* Ajuste visual para a profundidade do poço */
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6); 
+}
+
+/* --- 6. RODAPÉ (FOOTER) --- */
+.footer {
+    background-color: #0d2547; /* Azul ligeiramente mais escuro que a primária */
+    color: #b0c4de;
+    padding: 25px 0;
+    font-size: 0.85em;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+
+.footer-links ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.footer-links ul li a {
+    color: var(--cor-texto-claro); 
+}
+
+.footer-social a {
+    margin-left: 15px;
+    font-size: 1.2em;
+    color: var(--cor-texto-claro);
+}
+
+.footer-social a:hover {
+    color: var(--cor-secundaria);
+}
+
+.copyright {
+    /* Estilos para a linha inferior do rodapé */
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+    color: #778899;
+}
+
+/* --- 7. RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 992px) {
+    .product-list {
+        grid-template-columns: repeat(2, 1fr); /* 2 produtos por linha no tablet */
+    }
+
+    .source-content {
+        flex-direction: column; /* Fonte em coluna */
+        text-align: center;
+    }
+
+    .source-image {
+        text-align: center;
+        margin-top: 30px;
+    }
+    /* ... código existente ... */
+    .source-content {
+        flex-direction: column; 
+        text-align: center;
+    }
+
+    .sponsorship-gallery {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas para tablet */
+    }
+/* ... código existente ... */
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 10px 0;
+    }
+    
+    .nav-links {
+        display: none; /* Esconde links para mobile, usaria um menu sanduíche */
+    }
+    
+    .hero {
+        padding: 100px 0 50px;
+    }
+    
+    .hero h1 {
+        font-size: 2em;
+    }
+
+    .product-list {
+        grid-template-columns: 1fr; /* 1 produto por linha no celular */
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .footer-links ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    /* ... código existente ... */
+    .product-list {
+        grid-template-columns: 1fr; 
+    }
+    
+    .sponsorship-gallery {
+        grid-template-columns: 1fr; /* 1 coluna para celular */
+    }
+
+    .sponsorship-banner {
+        padding: 30px 15px; /* Reduz o padding do banner no celular */
+    }
+/* ... código existente ... */
+}
